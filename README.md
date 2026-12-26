@@ -3,10 +3,15 @@
 hyewon-seo의 금융 데이터 검증 및 전략 백테스트 기록입니다.  
 모든 프로젝트는 **AI 협업(Claude 등)**을 기반으로 프로토타입을 구현하고, **실제 시장 데이터·단위·가정 검증**을 직접 수행했습니다.
 
+### 폴더 구조
+- `01-rotation-backtest/` — 모멘텀·저변동성 로테이션 백테스트
+- `02-derivatives-risk/` — 파생상품 변동성 검증 · ELS 꼬리위험 대시보드
+- `03-etf-sqlite-pipeline/` — 글로벌 ETF 시세 수집 · SQLite 적재 · 리포트 파이프라인
+
 ---
 
 ## 1. 모멘텀·저변동성 자산배분 로테이션 백테스트
-- **파일**: `rotation_backtest.py`, `rotation_dashboard_real.html`
+- **파일**: [01-rotation-backtest/rotation_backtest.py](01-rotation-backtest/rotation_backtest.py), [01-rotation-backtest/rotation_dashboard_real.html](01-rotation-backtest/rotation_dashboard_real.html)
 - **데이터**: `yfinance` 수정종가 (SPY, QQQ, TLT, GLD, SHY · `2021-12-01 ~ 2026-11-30`)
 - **규칙**: 월간 리밸런싱 / 전월 말 종가 신호 / 익일 종가 체결 / 모멘텀(3·6개월 평균) / 역변동성(60거래일) / 편도 거래비용 `0.1%`
 
@@ -27,7 +32,7 @@ hyewon-seo의 금융 데이터 검증 및 전략 백테스트 기록입니다.
 - 동일비중 대비 수익률은 낮았으나 **MDD를 `-21.36% → -18.35%`(약 3.0%p) 방어**해 비용·낙폭 트레이드오프를 확인.
 
 ### 개선 실험: 거래비용 잠식 완화 (Before → After)
-- **파일**: `rotation_improvement_dashboard.html`
+- **파일**: [01-rotation-backtest/rotation_improvement_dashboard.html](01-rotation-backtest/rotation_improvement_dashboard.html)
 - **조건**: 동일 데이터·기간(`2021-12-01 ~ 2026-11-30`)·편도 거래비용 `0.1%`, 무결성 검증 3/3 통과(결측치·거래비용·룩어헤드 바이어스)
 - **가설**: 신호·목표비중은 그대로 두고 매매 시점만 바꿔 비용 드래그를 줄일 수 있는지 — ① 분기 리밸런싱, ② ±5%p 버퍼(전월 말 비중과 목표비중의 차이가 모든 자산에서 5%p 이하면 매매 생략)
 
@@ -44,7 +49,7 @@ hyewon-seo의 금융 데이터 검증 및 전략 백테스트 기록입니다.
 ---
 
 ## 2. 파생상품 변동성 검증 & ELS 꼬리위험(VaR·ES) 대시보드
-- **파일**: `derivatives_vol_tail_risk_dashboard.html`
+- **파일**: [02-derivatives-risk/derivatives_vol_tail_risk_dashboard.html](02-derivatives-risk/derivatives_vol_tail_risk_dashboard.html)
 - **주요 내용**
   - **10주차 (변동성 곡면 데이터 검증)**: 풋콜패리티 선도가격 적용으로 콜·풋 IV 괴리 `385~396bp → 4~19bp`, 만기 간 차익거래 위반 `153건 → 0건`
   - **11주차 (변동성 가정 비교)**: ELS 가격 공시 `9,794.24원` / 단일변동성 `9,797.05원` / 로컬변동성 `9,614.57원` (`-182.48원`, `-1.86%`)
@@ -55,7 +60,7 @@ hyewon-seo의 금융 데이터 검증 및 전략 백테스트 기록입니다.
 ---
 
 ## 3. 글로벌 ETF 시세 자동 수집 · SQLite 적재 · 리포트 파이프라인
-- **파일**: `update_snapshot.py`, `market_snapshot.html`
+- **파일**: [03-etf-sqlite-pipeline/update_snapshot.py](03-etf-sqlite-pipeline/update_snapshot.py), [03-etf-sqlite-pipeline/market_snapshot.html](03-etf-sqlite-pipeline/market_snapshot.html)
 - **구현 도구**: Claude Code (CLI) 활용
 - **유니버스 (8개 ETF)**: SPY, QQQ, SOXX, EWY, MCHI, TLT, GLD, SHY (`2025-12-26 ~ 2026-12-24`, `yfinance` 수정종가)
 - **파이프라인**
