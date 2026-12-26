@@ -54,5 +54,18 @@ hyewon-seo의 금융 데이터 검증 및 전략 백테스트 기록입니다.
 
 ---
 
+## 3. 글로벌 ETF 시세 자동 수집 · SQLite 적재 · 리포트 파이프라인
+- **파일**: `update_snapshot.py`, `market_snapshot.html`
+- **구현 도구**: Claude Code (CLI) 활용
+- **유니버스 (8개 ETF)**: SPY, QQQ, SOXX, EWY, MCHI, TLT, GLD, SHY (`2025-12-26 ~ 2026-12-24`, `yfinance` 수정종가)
+- **파이프라인**
+  - `PRIMARY KEY (ticker, date)` 기반 중복 방지 `upsert`
+  - `adj_close > 0` 검증
+  - 수집/검증 실패 시 기존 DB·HTML 미변경(`exit 1`)
+  - 1·3·6개월 수익률·연 변동성·MDD·Drawdown HTML 리포트 자동 생성
+- **실행 검증**: SQLite DB 누적 `2,008건`, 중복 `0건` 확인
+
+---
+
 ## Contact
 - Email: `hw20041127@gmail.com`
