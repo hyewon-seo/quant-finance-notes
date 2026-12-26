@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U.FE.A 10~13주차 실습 결과</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11161c);--ink:light-dark(#141b24,#e9edf2);--sub:light-dark(#54606e,#a5b0bd);
+--line:light-dark(#d5dbe2,#303a46);--track:light-dark(#f0f3f6,#1b232c);
+--main:light-dark(#1b4f91,#6ea6ea);--ref:light-dark(#98a4b2,#75828f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:1120px;margin:auto;padding:36px 20px 28px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.35;margin:4px 0 6px;letter-spacing:-.01em}
+h3{font-size:15px;margin:24px 0 10px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.keys div{padding:20px 20px 20px 0}.keys div+div{padding-left:20px;border-left:1px solid var(--line)}
+.keys b{display:block;font-size:clamp(25px,3.6vw,36px);line-height:1.25;letter-spacing:-.02em;color:var(--main)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+section{padding:28px 0 32px;break-inside:avoid}
+.last{border-top:1px solid var(--line)}
+/* 막대: 이름과 값은 위, 막대는 아래 */
+.bar{margin:0 0 12px}
+.bar .t{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:4px}
+.bar .t b{white-space:nowrap}
+.plot{position:relative;height:16px;background:var(--track)}
+.plot i{position:absolute;top:0;bottom:0;background:var(--ref);border-radius:0 3px 3px 0}
+.plot i.m{background:var(--main)}.plot i.l{border-radius:3px 0 0 3px}
+.plot u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.flow{display:flex;align-items:baseline;gap:14px;font-size:32px;font-weight:700;line-height:1.3}
+.flow span{color:var(--sub)}.flow em{font-style:normal;color:var(--main)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--ref)}.key i.m{background:var(--main)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;font-weight:700;font-size:15px;margin:24px 0 6px}
+th,td{padding:10px 0 10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}thead th{font-size:13px;color:var(--sub);border-color:var(--ink);vertical-align:bottom}
+tbody th{font-weight:500}
+.note{margin-top:14px;font-size:14px;color:var(--sub)}
+footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:0}.cols section+section{border-top:1px solid var(--line)}
+.keys{grid-template-columns:minmax(0,1fr)}.keys div,.keys div+div{padding:14px 0;border-left:0}.keys div+div{border-top:1px solid var(--line)}table{font-size:14px}}
+@media print{:root{color-scheme:light}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>U.FE.A 10~13주차 실습 결과</h1>
+<p class="sub">KOSPI200 옵션 데이터 검증에서 ELS 가격, 꼬리 위험까지</p>
+</header>
+
+<div class="keys">
+<div><p class="sub">10주차 · 콜·풋 IV 괴리</p><b>약 390 → 20bp 미만</b><p class="sub">선물가격 대신 풋콜패리티 사용</p></div>
+<div><p class="sub">11주차 · ELS 가격 차이</p><b>-182원</b><p class="sub">로컬변동성, 단일변동성 대비 -1.9%</p></div>
+<div><p class="sub">13주차 · 손실상환 비율</p><b>약 4.5배</b><p class="sub">SK하이닉스 포함, KOSPI200 단독 대비</p></div>
+</div>
+
+<div class="cols">
+<section>
+<p class="sub">10주차 데이터 검증</p>
+<h2>풋콜패리티 선도가격을 쓰자 콜과 풋의 IV가 맞았다</h2>
+<h3>같은 행사가의 콜·풋 IV 괴리 (만기별 중앙값, bp)</h3>
+<div class="bar"><div class="t"><span>선물가격, 2026년 12월물</span><b>385bp</b></div><div class="plot"><i style="left:0;width:96.25%"></i></div></div>
+<div class="bar"><div class="t"><span>선물가격, 2027년 3월물</span><b>396bp</b></div><div class="plot"><i style="left:0;width:99%"></i></div></div>
+<div class="bar"><div class="t"><span>풋콜패리티, 4개 만기</span><b>4~19bp</b></div><div class="plot"><i class="m" style="left:0;width:4.75%"></i></div></div>
+<p class="sub">축 0~400bp. 풋콜패리티 막대는 최댓값 19bp 기준.</p>
+<h3>만기 간(캘린더) 차익거래 위반</h3>
+<p class="flow"><span>153건</span><span aria-label="에서">→</span><em>0건</em></p>
+<p class="note">위반은 2027년 1월물과 3월물 사이의 낮은 행사가에서 발생했다. 뒤 만기의 총분산이 앞 만기보다 작아지지 않도록 보정했다.</p>
+</section>
+
+<section>
+<p class="sub">11주차 변동성 가정 비교</p>
+<h2>로컬변동성을 쓰면 ELS 가격이 1.9% 낮아진다</h2>
+<h3>ELS 가격 (원)</h3>
+<div class="bar"><div class="t"><span>공시 가격</span><b>9,794.24원</b></div><div class="plot"><i style="left:0;width:97.94%"></i></div></div>
+<div class="bar"><div class="t"><span>단일변동성 35.47%</span><b>9,797.05원</b></div><div class="plot"><i style="left:0;width:97.97%"></i></div></div>
+<div class="bar"><div class="t"><span>로컬변동성</span><b>9,614.57원</b></div><div class="plot"><i class="m" style="left:0;width:96.15%"></i></div></div>
+<p class="sub">축 0~10,000원.</p>
+<h3>단일변동성 가격과의 차이 (원)</h3>
+<div class="bar"><div class="t"><span>공시 가격</span><b>-2.81원 (-0.03%)</b></div><div class="plot"><i class="l" style="right:0;width:1.41%"></i><u style="right:0"></u></div></div>
+<div class="bar"><div class="t"><span>로컬변동성</span><b>-182.48원 (-1.86%)</b></div><div class="plot"><i class="m l" style="right:0;width:91.24%"></i><u style="right:0"></u></div></div>
+<p class="sub">축 -200~0원, 오른쪽 끝이 0원.</p>
+</section>
+</div>
+
+<section class="last">
+<p class="sub">13주차 꼬리 위험 비교</p>
+<h2>KOSPI200 단독 ELS는 VaR로는 안전해 보이지만, ES에는 큰 손실이 남아 있다</h2>
+<p class="key"><span><i class="m"></i>SK하이닉스 포함</span><span><i></i>KOSPI200 단독</span></p>
+<div class="cols">
+<div>
+<h3>손실상환 비율 (%)</h3>
+<div class="bar"><div class="t"><span>SK하이닉스 포함</span><b>14.7%</b></div><div class="plot"><i class="m" style="left:0;width:73.5%"></i></div></div>
+<div class="bar"><div class="t"><span>KOSPI200 단독</span><b>3.3%</b></div><div class="plot"><i style="left:0;width:16.5%"></i></div></div>
+<p class="sub">축 0~20%.</p>
+<table>
+<caption>위험 지표 비교</caption>
+<thead><tr><th scope="col">지표</th><th scope="col">SK하이닉스 포함</th><th scope="col">KOSPI200 단독</th><th scope="col">차이</th></tr></thead>
+<tbody>
+<tr><th scope="row">손실상환</th><td>14.7%</td><td>3.3%</td><td>+11.4%p</td></tr>
+<tr><th scope="row">VaR 95%</th><td>8,350원</td><td>-501원</td><td>+8,851원</td></tr>
+<tr><th scope="row">ES 95%</th><td>8,904원</td><td>4,743원</td><td>+4,161원</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>VaR 95% (원)</h3>
+<div class="bar"><div class="t"><span>SK하이닉스 포함</span><b>8,350원</b></div><div class="plot"><i class="m" style="left:9.09%;width:75.91%"></i><u style="left:9.09%"></u></div></div>
+<div class="bar"><div class="t"><span>KOSPI200 단독</span><b>-501원</b></div><div class="plot"><i class="l" style="left:4.54%;width:4.55%"></i><u style="left:9.09%"></u></div></div>
+<h3>ES 95% (원)</h3>
+<div class="bar"><div class="t"><span>SK하이닉스 포함</span><b>8,904원</b></div><div class="plot"><i class="m" style="left:9.09%;width:80.95%"></i><u style="left:9.09%"></u></div></div>
+<div class="bar"><div class="t"><span>KOSPI200 단독</span><b>4,743원</b></div><div class="plot"><i style="left:9.09%;width:43.12%"></i><u style="left:9.09%"></u></div></div>
+<p class="sub">축 -1,000~10,000원, 세로선이 0원.</p>
+<p class="note">양수는 손실, 음수는 이익이다. KOSPI200 단독은 손실상환 비율이 3.3%로 5%보다 낮아 95% VaR에 손실이 잡히지 않는다. 최악의 5%를 평균하는 ES에는 그 손실이 드러난다.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>Claude 협업으로 생성 후 수치·단위 검증 완료</p>
+<p class="sub">검증 범위: 10·11주차는 실습 기록과 대조, 13주차는 입력값의 계산과 지표 간 정합성 확인</p>
+</footer>
+</main>
+</body>
+</html>
