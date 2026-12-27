@@ -55,14 +55,14 @@ footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
 </header>
 
 <div class="keys">
-<div><p class="sub">10주차 · 콜·풋 IV 괴리</p><b>약 390 → 20bp 미만</b><p class="sub">선물가격 대신 풋콜패리티 사용</p></div>
-<div><p class="sub">11주차 · ELS 가격 차이</p><b>-182원</b><p class="sub">로컬변동성, 단일변동성 대비 -1.9%</p></div>
-<div><p class="sub">13주차 · 손실상환 비율</p><b>약 4.5배</b><p class="sub">SK하이닉스 포함, KOSPI200 단독 대비</p></div>
+<div><p class="sub">변동성 곡면 검증 · 콜·풋 IV 괴리</p><b>약 390 → 20bp 미만</b><p class="sub">선물가격 대신 풋콜패리티 사용</p></div>
+<div><p class="sub">로컬변동성 vs 단일변동성 ELS</p><b>-182원</b><p class="sub">로컬변동성, 단일변동성 대비 -1.9%</p></div>
+<div><p class="sub">Worst-of ELS 꼬리위험 · 손실상환 비율</p><b>약 4.5배</b><p class="sub">SK하이닉스 포함, KOSPI200 단독 대비</p></div>
 </div>
 
 <div class="cols">
 <section>
-<p class="sub">10주차 데이터 검증</p>
+<p class="sub">변동성 곡면 데이터 검증</p>
 <h2>풋콜패리티 선도가격을 쓰자 콜과 풋의 IV가 맞았다</h2>
 <h3>같은 행사가의 콜·풋 IV 괴리 (만기별 중앙값, bp)</h3>
 <div class="bar"><div class="t"><span>선물가격, 2026년 12월물</span><b>385bp</b></div><div class="plot"><i style="left:0;width:96.25%"></i></div></div>
@@ -75,7 +75,7 @@ footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
 </section>
 
 <section>
-<p class="sub">11주차 변동성 가정 비교</p>
+<p class="sub">로컬변동성 vs 단일변동성 ELS 가격 비교</p>
 <h2>로컬변동성을 쓰면 ELS 가격이 1.9% 낮아진다</h2>
 <h3>ELS 가격 (원)</h3>
 <div class="bar"><div class="t"><span>공시 가격</span><b>9,794.24원</b></div><div class="plot"><i style="left:0;width:97.94%"></i></div></div>
@@ -90,7 +90,7 @@ footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
 </div>
 
 <section class="last">
-<p class="sub">13주차 꼬리 위험 비교</p>
+<p class="sub">Worst-of ELS 꼬리위험 비교 · KOSPI200·SK하이닉스 포함 vs KOSPI200 단독</p>
 <h2>KOSPI200 단독 ELS는 VaR로는 안전해 보이지만, ES에는 큰 손실이 남아 있다</h2>
 <p class="key"><span><i class="m"></i>SK하이닉스 포함</span><span><i></i>KOSPI200 단독</span></p>
 <div class="cols">
@@ -123,7 +123,7 @@ footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px}
 
 <footer>
 <p>Claude 협업으로 생성 후 수치·단위 검증 완료</p>
-<p class="sub">검증 범위: 10·11주차는 실습 기록과 대조, 13주차는 입력값의 계산과 지표 간 정합성 확인</p>
+<p class="sub">검증 범위: 변동성 곡면·ELS 가격 검증은 실습 기록과 대조, Worst-of ELS 꼬리위험은 입력값의 계산과 지표 간 정합성 확인</p>
 </footer>
 </main>
 </body>
