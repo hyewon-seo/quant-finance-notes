@@ -102,7 +102,7 @@ pip install yfinance pandas numpy
   python 01-rotation-backtest/rotation_backtest.py
   ```
   결과는 기본으로 현재 폴더의 `rotation_dashboard.html`에 저장됩니다. 저장 위치를 바꾸려면 `--out 01-rotation-backtest/rotation_dashboard_real.html`처럼 지정하세요. (`--source csv --csv 파일.csv`로 직접 준비한 CSV, `--source sim`으로 모의 데이터 실행도 가능합니다.)
-- **2. 거래비용 개선 실험 노트북**: `01-rotation-backtest/rotation_improvement.ipynb`는 실행 결과를 저장하지 않은 Colab용 소스 노트북입니다. Colab에서 `런타임 → 모두 실행`을 누르면 비교표·검증 결과가 출력되고 대시보드 HTML이 내려받아집니다.
+- **2. 거래비용 개선 실험 노트북**: `01-rotation-backtest/rotation_improvement.ipynb`는 Colab에서 실행한 결과(비교표·무결성 검증 결과·대시보드)를 셀 출력으로 저장한 노트북입니다. Colab에서 `런타임 → 모두 실행`을 누르면 다시 실행되고 대시보드 HTML이 내려받아집니다.
 - **3. 글로벌 ETF SQLite 스냅샷 파이프라인** (DB upsert 후 HTML 리포트 생성)
   ```bash
   python 03-etf-sqlite-pipeline/update_snapshot.py
